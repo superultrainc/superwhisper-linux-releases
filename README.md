@@ -1,20 +1,21 @@
 # Superwhisper for Linux
 
 Superwhisper is built for 64-bit Intel/AMD (`x86_64`) and ARM (`aarch64`) PCs;
-each archive's file name says which. It is made for Omarchy (Hyprland)
-and also runs on KDE Plasma and GNOME on Wayland; see "Other desktops" below.
+each archive's file name says which. It runs on Hyprland (including Omarchy),
+KDE Plasma and GNOME on Wayland; see "Other desktops" below.
 The ARM build needs an ARMv8.2 CPU with dot product for Offline (Apple M1 and
 later under Asahi Linux, Snapdragon X, Raspberry Pi 5); Cloud works on any.
-The file is named `superwhisper-omarchy-…` for update compatibility. It uses Vulkan for local
-transcription and optional CPU inference for S1 Mini cleanup. Cloud processing is included.
+It uses Vulkan for local transcription and optional CPU inference for S1 Mini cleanup. Cloud processing is included.
 The portable archive downloads checksum-verified models after installation. Offline uses Cohere Transcribe, S1 Mini cleanup, Silero VAD, and acoustic vocabulary.
 
 ## Supported distros
 
 - Omarchy, Arch and CachyOS
 - Ubuntu 24.04 or newer
+- Linux Mint 22 or newer
 - Debian 13 (trixie) or newer
 - Fedora 40 or newer
+- RHEL 10, AlmaLinux 10, Rocky Linux 10 and CentOS Stream 10 (the installer turns on EPEL)
 - openSUSE Tumbleweed
 
 You need Wayland (Hyprland, KDE Plasma or GNOME), systemd, and a 64-bit
@@ -39,9 +40,9 @@ see what it would do first, add `--dry-run`. You can
 To install from a downloaded archive by hand:
 
 ```sh
-sha256sum -c superwhisper-omarchy-*.tar.zst.sha256
-tar --zstd -xf superwhisper-omarchy-*.tar.zst
-cd superwhisper-omarchy-*/
+sha256sum -c superwhisper-*.tar.zst.sha256
+tar --zstd -xf superwhisper-*.tar.zst
+cd superwhisper-*/
 ./install.sh
 ```
 
@@ -90,7 +91,7 @@ Run `superwhisper update check` to check immediately or
 the release archive and has a Home Manager module. Add it as an input:
 
 ```nix
-inputs.superwhisper.url = "github:superultrainc/superwhisper-linux";
+inputs.superwhisper.url = "github:superultrainc/superwhisper-linux-releases";
 ```
 
 Then, in your Home Manager configuration:
@@ -103,7 +104,7 @@ services.superwhisper.gnomeExtension.enable = true;
 ```
 
 This installs the package, the launcher entry and the `superwhisper` systemd user
-service. Without Home Manager, `nix run github:superultrainc/superwhisper-linux -- daemon`
+service. Without Home Manager, `nix run github:superultrainc/superwhisper-linux-releases -- daemon`
 runs the package, and `inputs.superwhisper.packages.${system}.default` can go in
 `environment.systemPackages`. Shortcuts and the first-dictation prompts work as in
 "Other desktops" above.
