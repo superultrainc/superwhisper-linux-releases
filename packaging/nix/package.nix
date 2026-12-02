@@ -6,11 +6,11 @@
 
 let
   # Bump with the url and sha256 of https://tux.superwhisper.com/stable.json.
-  version = "1.4.0";
+  version = "1.4.1";
   arch = stdenv.hostPlatform.parsed.cpu.name;
   sha256 = {
-    x86_64 = "1cf530207117def9aa6867aef6f86f56bfe78237fc0aeaa6f0f7e03e1c65d84c";
-    aarch64 = "7592c80a241ee77eb61f2387f3c868dd264db63ebd571d75d031bcd7c0a44f56";
+    x86_64 = "4aa280392b97efc4f2eff2e7c91028c5a90197c87cd449b10cb576828b41cbfb";
+    aarch64 = "e14e12a9a66cff2a7173dc3be8c0ee45250dd6139d252b32c32f94d1f4a917b4";
   }.${arch};
   name = "superwhisper-omarchy-${arch}-${version}";
 
