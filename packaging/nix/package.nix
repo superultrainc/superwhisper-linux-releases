@@ -1,6 +1,6 @@
 { lib, stdenv, fetchurl, zstd, autoPatchelfHook, wrapGAppsHook4, gobject-introspection
 , makeWrapper, makeDesktopItem, python3, gtk4, gtk4-layer-shell, at-spi2-core, librsvg
-, gdk-pixbuf, pipewire, pulseaudio, libnotify, wl-clipboard, ffmpeg, vulkan-loader
+, gdk-pixbuf, pipewire, pulseaudio, libnotify, wl-clipboard, ffmpeg, libopus, vulkan-loader
 , minisign, libxkbcommon, wayland, wtype, libxcb, fontconfig, graphene, cairo, glib
 , gcc, procps, xdg-utils, systemd }:
 
@@ -78,7 +78,7 @@ stdenv.mkDerivation {
       --set SUPERWHISPER_UPDATE_DISABLED 1 \
       --prefix PATH : ${lib.makeBinPath [ pythonEnv pipewire pulseaudio libnotify wl-clipboard ffmpeg minisign wtype ]} \
       --suffix PATH : ${lib.makeBinPath [ procps xdg-utils systemd fontconfig ]} \
-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ vulkan-loader wayland libxkbcommon libxcb fontconfig gtk4-layer-shell ]} \
+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libopus vulkan-loader wayland libxkbcommon libxcb fontconfig gtk4-layer-shell ]} \
       --prefix GI_TYPELIB_PATH : ${lib.makeSearchPath "lib/girepository-1.0" [ gtk4 gtk4-layer-shell at-spi2-core ]}
   '';
 
