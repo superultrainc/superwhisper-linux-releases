@@ -26,10 +26,11 @@ in {
     systemd.user.services.superwhisper = {
       Unit = {
         Description = "Superwhisper dictation";
-        # The session owns audio activation. Wait only for audio jobs it schedules.
+        # The session owns audio and portal activation. Wait only for jobs it schedules.
         After = [
           "graphical-session.target" "pipewire.service" "wireplumber.service" "pipewire-media-session.service"
           "pipewire-pulse.socket" "pipewire-pulse.service" "pulseaudio.socket" "pulseaudio.service"
+          "xdg-desktop-portal.service"
         ];
         PartOf = [ "graphical-session.target" ];
       };
