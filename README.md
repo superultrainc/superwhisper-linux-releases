@@ -6,7 +6,7 @@ KDE Plasma and GNOME on Wayland; see "Other desktops" below.
 The ARM build needs an ARMv8.2 CPU with dot product for Offline (Apple M1 and
 later under Asahi Linux, Snapdragon X, Raspberry Pi 5); Cloud works on any.
 It uses Vulkan for local transcription and optional CPU inference for S1 Mini cleanup. Cloud processing is included.
-The portable archive downloads checksum-verified models after installation. Offline uses Cohere Transcribe, S1 Mini cleanup, Silero VAD, and acoustic vocabulary.
+The portable archive downloads checksum-verified models after installation. Offline downloads a speech model for the selected language, plus FireRedVAD and acoustic vocabulary. The Cohere Transcribe 2 route also uses S1 Mini.
 
 ## Supported distros
 
@@ -47,7 +47,7 @@ cd superwhisper-*/
 ```
 
 Open **Superwhisper** from the application launcher. Configuration → Processing
-lets you select Cloud or Offline. Offline combines Cohere Transcribe with S1 Mini. The installer
+lets you select Cloud or Offline. Offline uses Cohere Transcribe 2 with S1 Mini or Parakeet v3, according to the selected language. The installer
 enables the user service and applies the default shortcuts.
 If a shortcut conflicts, open Configuration and choose another one.
 
